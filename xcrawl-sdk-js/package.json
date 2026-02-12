@@ -1,0 +1,60 @@
+{
+  "name": "@xcrawl/xcrawl",
+  "version": "1.0.0",
+  "description": "Official Node.js SDK for XCrawl - A powerful web scraping API service",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "tsup",
+    "prepublishOnly": "npm run build",
+    "test": "node --experimental-vm-modules node_modules/.bin/jest"
+  },
+  "keywords": [
+    "xcrawl",
+    "web-scraping",
+    "scraper",
+    "crawler",
+    "sdk",
+    "api-client",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xcrawl-api/xcrawl-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xcrawl-api/xcrawl-sdk/issues"
+  },
+  "homepage": "https://github.com/xcrawl-api/xcrawl-sdk#readme",
+  "dependencies": {
+    "axios": "^1.12.2",
+    "zod": "^3.23.8",
+    "zod-to-json-schema": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.3",
+    "ts-node": "^10.9.2",
+    "tsup": "^8.5.0",
+    "typescript": "^5.3.3"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

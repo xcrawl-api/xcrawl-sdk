@@ -1,0 +1,4 @@
+build
+dist
+xcrawl.egg-info
+xcrawl_sdk_python.egg-info
