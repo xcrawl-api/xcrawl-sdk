@@ -5,6 +5,7 @@ import { getJobResult as getJobResultMethod, waitForJob as waitForJobMethod } fr
 import { search as searchMethod } from './methods/search'
 import { map as mapMethod } from './methods/map'
 import { crawl as crawlMethod, getCrawlStatus as getCrawlStatusMethod } from './methods/crawl'
+import { getBalance as getBalanceMethod } from './methods/balance'
 import type {
     ScrapeOptions,
     ScrapeResponse,
@@ -16,7 +17,8 @@ import type {
     MapResponse,
     CrawlOptions,
     CrawlResponse,
-    CrawlStatusResponse
+    CrawlStatusResponse,
+    BalanceResponse
 } from './types'
 import { validateURL } from './utils/validation'
 
@@ -182,6 +184,19 @@ export class XcrawlClient {
      */
     async search(options: SearchOptions): Promise<SearchResponse> {
         return searchMethod(this.http, options)
+    }
+
+    /**
+     * Get credit package status for the current API key
+     * @returns Balance information for the current API key
+     * @example
+     * ```typescript
+     * const balance = await client.getBalance()
+     * console.log(balance.credits)
+     * ```
+     */
+    async getBalance(): Promise<BalanceResponse> {
+        return getBalanceMethod(this.http)
     }
 
     /**

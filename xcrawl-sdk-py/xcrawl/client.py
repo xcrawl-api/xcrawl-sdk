@@ -11,10 +11,12 @@ from .methods import get_job_result as get_job_result_method
 from .methods import scrape as scrape_method
 from .methods import wait_for_job as wait_for_job_method
 from .methods import search as search_method
+from .methods import get_balance as get_balance_method
 from .methods import map_site as map_method
 from .methods import crawl as crawl_method
 from .methods import get_crawl_status as get_crawl_status_method
 from .types import (
+    BalanceResponse,
     JobStatusResponse,
     ScrapeAsyncResponse,
     ScrapeOptions,
@@ -239,6 +241,22 @@ class XcrawlClient:
             >>> print(result['data'].get('credits_used'))
         """
         return search_method(self._http, options)
+
+    def get_balance(self) -> BalanceResponse:
+        """
+        Get balance information for the current API key.
+
+        Returns:
+            Balance response for the current API key
+
+        Raises:
+            XcrawlError: If the request fails
+
+        Example:
+            >>> balance = client.get_balance()
+            >>> print(balance['credits'])
+        """
+        return get_balance_method(self._http)
 
     def map(self, url: str, options: Optional[dict] = None) -> MapResponse:
         """

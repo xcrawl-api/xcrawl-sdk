@@ -256,8 +256,12 @@ export interface CrawlStatusResponse {
 // ==================== Legacy Compatibility Types ====================
 
 export interface BalanceResponse {
-    balance: number
-    currency: string
+    uid?: string | null
+    username?: string | null
+    credits: number
+    concurrent: number
+    expire_at: number
+    expire_at_utc?: string | null
 }
 
 export interface OrderResponse {

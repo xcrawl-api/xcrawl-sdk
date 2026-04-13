@@ -497,14 +497,22 @@ class CrawlStatusResponse(TypedDict, total=False):
 
 class BalanceResponse(TypedDict):
     """
-    Account balance response (legacy).
+    Balance response for the current API key.
 
     Attributes:
-        balance: Account balance
-        currency: Currency code
+        uid: User identifier
+        username: Username bound to the key
+        credits: Remaining credits
+        concurrent: Concurrent request limit
+        expire_at: Expiration timestamp in Unix seconds
+        expire_at_utc: Expiration time in UTC ISO 8601
     """
-    balance: float
-    currency: str
+    uid: Optional[str]
+    username: Optional[str]
+    credits: int
+    concurrent: int
+    expire_at: int
+    expire_at_utc: Optional[str]
 
 
 class OrderResponse(TypedDict):

@@ -115,6 +115,15 @@ console.log(result.data);
 
 `result.data` is dynamic and may vary by backend response. Stable fields include `credits_used` and `credits_detail`.
 
+### Balance
+
+```typescript
+const balance = await client.getBalance();
+console.log(balance.credits);
+console.log(balance.expire_at);
+console.log(balance.expire_at_utc);
+```
+
 ### Map
 
 ```typescript

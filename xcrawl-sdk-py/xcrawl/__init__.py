@@ -5,7 +5,7 @@ A powerful web scraping SDK that provides easy-to-use methods for
 extracting content, metadata, and structured data from websites.
 """
 
-__version__ = '1.1.1'
+from .version import __version__
 
 # Export main client
 from .client import XcrawlClient

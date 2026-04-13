@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "xcrawl"
-version = "1.1.1"
+version = "1.1.2"
 description = "Official Python SDK for XCrawl - A powerful web scraping API service"
 readme = "README.md"
 authors = [

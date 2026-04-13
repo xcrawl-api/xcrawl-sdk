@@ -10,20 +10,17 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 from .errors import XcrawlError
+from .version import __version__
 
 
 def get_version() -> str:
     """
-    Get the SDK version from package metadata.
+    Get the SDK version.
 
     Returns:
-        Version string (defaults to '1.1.1' if not found)
+        Version string
     """
-    try:
-        import importlib.metadata
-        return importlib.metadata.version('xcrawl')
-    except Exception:
-        return '1.1.1'
+    return __version__
 
 
 class HttpClient:
@@ -93,7 +90,10 @@ class HttpClient:
         method: str,
         endpoint: str,
         json: Optional[Dict[str, Any]] = None,
-        headers: Optional[Dict[str, str]] = None
+        headers: Optional[Dict[str, str]] = None,
+        params: Optional[Dict[str, Any]] = None,
+        auth: bool = True,
+        base_url: Optional[str] = None
     ) -> requests.Response:
         """
         Make an HTTP request with retry logic.
@@ -110,10 +110,13 @@ class HttpClient:
         Raises:
             XcrawlError: For API errors or network failures
         """
-        url = f"{self.api_url}{endpoint}"
+        request_base_url = (base_url or self.api_url).rstrip('/')
+        url = f"{request_base_url}{endpoint}"
         request_headers = dict(self.session.headers)
         if headers:
             request_headers.update(headers)
+        if not auth:
+            request_headers.pop('Authorization', None)
 
         # Adjust timeout if request body contains a timeout parameter
         timeout = self.timeout
@@ -129,6 +132,7 @@ class HttpClient:
                     method=method,
                     url=url,
                     json=json,
+                    params=params,
                     headers=request_headers,
                     timeout=timeout
                 )
@@ -173,7 +177,10 @@ class HttpClient:
         self,
         endpoint: str,
         body: Dict[str, Any],
-        headers: Optional[Dict[str, str]] = None
+        headers: Optional[Dict[str, str]] = None,
+        params: Optional[Dict[str, Any]] = None,
+        auth: bool = True,
+        base_url: Optional[str] = None
     ) -> requests.Response:
         """
         Make a POST request.
@@ -186,12 +193,23 @@ class HttpClient:
         Returns:
             Response object
         """
-        return self._make_request('POST', endpoint, json=body, headers=headers)
+        return self._make_request(
+            'POST',
+            endpoint,
+            json=body,
+            headers=headers,
+            params=params,
+            auth=auth,
+            base_url=base_url
+        )
 
     def get(
         self,
         endpoint: str,
-        headers: Optional[Dict[str, str]] = None
+        headers: Optional[Dict[str, str]] = None,
+        params: Optional[Dict[str, Any]] = None,
+        auth: bool = True,
+        base_url: Optional[str] = None
     ) -> requests.Response:
         """
         Make a GET request.
@@ -203,12 +221,22 @@ class HttpClient:
         Returns:
             Response object
         """
-        return self._make_request('GET', endpoint, headers=headers)
+        return self._make_request(
+            'GET',
+            endpoint,
+            headers=headers,
+            params=params,
+            auth=auth,
+            base_url=base_url
+        )
 
     def delete(
         self,
         endpoint: str,
-        headers: Optional[Dict[str, str]] = None
+        headers: Optional[Dict[str, str]] = None,
+        params: Optional[Dict[str, Any]] = None,
+        auth: bool = True,
+        base_url: Optional[str] = None
     ) -> requests.Response:
         """
         Make a DELETE request.
@@ -220,7 +248,14 @@ class HttpClient:
         Returns:
             Response object
         """
-        return self._make_request('DELETE', endpoint, headers=headers)
+        return self._make_request(
+            'DELETE',
+            endpoint,
+            headers=headers,
+            params=params,
+            auth=auth,
+            base_url=base_url
+        )
 
     def prepare_headers(self, idempotency_key: Optional[str] = None) -> Dict[str, str]:
         """

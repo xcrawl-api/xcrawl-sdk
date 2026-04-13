@@ -9,6 +9,18 @@ export interface HttpClientOptions {
     backoffFactor?: number
 }
 
+export interface HttpRequestOptions {
+    headers?: Record<string, string>
+    params?: Record<string, string | number | boolean | undefined>
+    auth?: boolean
+    baseURL?: string
+}
+
+type HttpRequestConfig = AxiosRequestConfig & {
+    auth?: boolean
+    baseURL?: string
+}
+
 export class HttpClient {
     private instance: AxiosInstance
     private readonly apiKey: string
@@ -41,17 +53,22 @@ export class HttpClient {
         return this.apiKey
     }
 
-    private async request<T = any>(config: AxiosRequestConfig): Promise<AxiosResponse<T>> {
+    private async request<T = any>(config: HttpRequestConfig): Promise<AxiosResponse<T>> {
         const version = getVersion()
-        config.headers = {
+        const headers = {
             ...(config.headers || {}),
             'User-Agent': `xcrawl-sdk/${version}`,
         }
+        if (config.auth === false) {
+            delete headers.Authorization
+        }
+        config.headers = headers
 
         let lastError: any
         for (let attempt = 0; attempt < this.maxRetries; attempt++) {
             try {
                 const cfg: AxiosRequestConfig = { ...config }
+                delete (cfg as HttpRequestConfig).auth
 
                 // If request body contains timeout, override request timeout
                 if (cfg.method && ['post', 'put', 'patch'].includes(cfg.method.toLowerCase())) {
@@ -96,16 +113,53 @@ export class HttpClient {
         return new Promise((r) => setTimeout(r, seconds * 1000))
     }
 
-    post<T = any>(endpoint: string, body?: object, headers?: Record<string, string>) {
-        return this.request<T>({ method: 'post', url: endpoint, data: body, headers })
+    private normalizeOptions(options?: Record<string, string> | HttpRequestOptions): HttpRequestOptions {
+        if (!options) {
+            return {}
+        }
+
+        if ('headers' in options || 'params' in options || 'auth' in options || 'baseURL' in options) {
+            return options
+        }
+
+        return { headers: options }
     }
 
-    get<T = any>(endpoint: string, headers?: Record<string, string>) {
-        return this.request<T>({ method: 'get', url: endpoint, headers })
+    post<T = any>(endpoint: string, body?: object, options?: Record<string, string> | HttpRequestOptions) {
+        const requestOptions = this.normalizeOptions(options)
+        return this.request<T>({
+            method: 'post',
+            url: endpoint,
+            data: body,
+            headers: requestOptions.headers,
+            params: requestOptions.params,
+            auth: requestOptions.auth,
+            baseURL: requestOptions.baseURL,
+        })
     }
 
-    delete<T = any>(endpoint: string, headers?: Record<string, string>) {
-        return this.request<T>({ method: 'delete', url: endpoint, headers })
+    get<T = any>(endpoint: string, options?: Record<string, string> | HttpRequestOptions) {
+        const requestOptions = this.normalizeOptions(options)
+        return this.request<T>({
+            method: 'get',
+            url: endpoint,
+            headers: requestOptions.headers,
+            params: requestOptions.params,
+            auth: requestOptions.auth,
+            baseURL: requestOptions.baseURL,
+        })
+    }
+
+    delete<T = any>(endpoint: string, options?: Record<string, string> | HttpRequestOptions) {
+        const requestOptions = this.normalizeOptions(options)
+        return this.request<T>({
+            method: 'delete',
+            url: endpoint,
+            headers: requestOptions.headers,
+            params: requestOptions.params,
+            auth: requestOptions.auth,
+            baseURL: requestOptions.baseURL,
+        })
     }
 
     prepareHeaders(idempotencyKey?: string): Record<string, string> {

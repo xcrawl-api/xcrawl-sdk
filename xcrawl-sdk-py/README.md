@@ -124,6 +124,15 @@ print(result['data'])
 
 `result['data']` is dynamic and may vary by backend response. Stable fields include `credits_used` and `credits_detail`.
 
+### Balance
+
+```python
+balance = client.get_balance()
+print(balance['credits'])
+print(balance['expire_at'])
+print(balance['expire_at_utc'])
+```
+
 ### Map
 
 ```python
