@@ -26,7 +26,6 @@ export type {
     ScrapeAsyncResponse,
     JobStatusResponse,
     // Search API types
-    SerpOptions,
     SearchOptions,
     SearchData,
     SearchResponse,

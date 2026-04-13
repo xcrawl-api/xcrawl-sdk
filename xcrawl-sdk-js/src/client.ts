@@ -168,7 +168,7 @@ export class XcrawlClient {
      *   query: 'web scraping',
      *   limit: 10
      * })
-     * console.log(result.data.organic_results)
+     * console.log(result.data)
      *
      * // With location and language
      * const result = await client.search({
@@ -177,21 +177,7 @@ export class XcrawlClient {
      *   language: 'en',
      *   limit: 20
      * })
-     * console.log(`Found ${result.data.organic_results.length} results`)
-     *
-     * // Using advanced SERP parameters
-     * const result = await client.search({
-     *   query: 'machine learning',
-     *   serp_options: {
-     *     gl: 'us',
-     *     hl: 'en',
-     *     safe: 1,
-     *     tbs: 'qdr:d'  // Last day
-     *   }
-     * })
-     * result.data.organic_results.forEach(item => {
-     *   console.log(item.title, item.link)
-     * })
+     * console.log(result.data.credits_used)
      * ```
      */
     async search(options: SearchOptions): Promise<SearchResponse> {

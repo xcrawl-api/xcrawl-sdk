@@ -127,51 +127,6 @@ export interface JobStatusResponse {
 
 // ==================== Search API Types ====================
 
-export interface SerpOptions {
-    /** Search keyword (overrides top-level query) */
-    q?: string
-    /** Location parameter (overrides top-level location) */
-    location?: string
-    /** Encoded Location (takes precedence when mutually exclusive with location) */
-    uule?: string
-    /** Google domain */
-    google_domain?: string
-    /** Country code */
-    gl?: string
-    /** Language code (overrides top-level language) */
-    hl?: string
-    /** Multi-country restriction (e.g., countryFR|countryDE) */
-    cr?: string
-    /** Multi-language restriction (e.g., lang_fr|lang_de) */
-    lr?: string
-    /** Adult content filter level (1=Active, 2=Off) */
-    safe?: number
-    /** Disable spelling correction results */
-    nfpr?: boolean
-    /** Enable/disable result filtering (Similar/Omitted) */
-    filter?: boolean
-    /** Advanced search parameters (e.g., time, type) */
-    tbs?: string
-    /** Result offset (overrides start derived from page/limit) */
-    start?: number
-    /** Number of results (overrides top-level limit) */
-    num?: number
-    /** Google CID */
-    ludocid?: string
-    /** Additional Google Place ID */
-    lsig?: string
-    /** Google Knowledge Graph ID */
-    kgmid?: string
-    /** Cached Search Parameters ID */
-    si?: string
-    /** Element rendering parameter */
-    ibp?: string
-    /** Filter parameter string */
-    uds?: string
-    /** Disable cache */
-    no_cache?: boolean
-}
-
 export interface SearchOptions {
     /** Search keyword */
     query: string
@@ -181,24 +136,12 @@ export interface SearchOptions {
     language?: string
     /** Maximum number of results (1-100) */
     limit?: number
-    /** Advanced Google SERP parameters */
-    serp_options?: SerpOptions
 }
 
 export interface SearchData {
-    ads?: any[]
-    immersive_products?: any[]
-    knowledge_graph?: Record<string, any>
-    local_map?: Record<string, any>
-    organic_results?: any[]
-    pagination?: Record<string, any>
-    related_questions?: any[]
-    search_information?: Record<string, any>
-    search_metadata?: Record<string, any>
-    search_parameters?: Record<string, any>
-    refine_this_search?: any[]
     credits_used?: number
     credits_detail?: CreditsDetail
+    [key: string]: any
 }
 
 export interface SearchResponse {

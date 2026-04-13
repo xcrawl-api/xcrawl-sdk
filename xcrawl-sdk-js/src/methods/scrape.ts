@@ -1,6 +1,7 @@
 import type { ScrapeOptions, ScrapeResponse, ScrapeAsyncResponse } from '../types'
 import { HttpClient } from '../utils/httpClient'
 import { ensureValidScrapeOptions } from '../utils/validation'
+import { withDefaultProxyLocation } from '../utils/requestDefaults'
 import { throwForBadResponse, normalizeAxiosError } from '../utils/errorHandler'
 
 export async function scrape(
@@ -15,7 +16,7 @@ export async function scrape(
         // Merge url and options as request body
         const requestBody = {
             url,
-            ...options
+            ...withDefaultProxyLocation(options)
         }
 
         const res = await http.post<ScrapeResponse | ScrapeAsyncResponse>('/v1/scrape', requestBody as any)

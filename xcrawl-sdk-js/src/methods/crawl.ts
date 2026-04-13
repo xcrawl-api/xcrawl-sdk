@@ -1,5 +1,6 @@
 import type { HttpClient } from '../utils/httpClient'
 import type { CrawlOptions, CrawlResponse, CrawlStatusResponse } from '../types'
+import { withDefaultProxyLocation } from '../utils/requestDefaults'
 import { ensureValidCrawlOptions, validateCrawlId } from '../utils/validation'
 import { throwForBadResponse, normalizeAxiosError } from '../utils/errorHandler'
 
@@ -15,7 +16,7 @@ export async function crawl(
     url: string,
     options?: Omit<CrawlOptions, 'url'>
 ): Promise<CrawlResponse> {
-    const crawlOptions: CrawlOptions = { url, ...options }
+    const crawlOptions: CrawlOptions = { url, ...withDefaultProxyLocation(options) }
     ensureValidCrawlOptions(crawlOptions)
 
     try {

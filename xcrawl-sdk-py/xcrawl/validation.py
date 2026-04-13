@@ -265,6 +265,10 @@ def validate_search_options(options: SearchOptions) -> None:
     if not options or not isinstance(options, dict):
         raise XcrawlError('INVALID_PARAMS', 'options must be a dictionary')
 
+    # Search API does not support serp_options
+    if 'serp_options' in options:
+        raise XcrawlError('INVALID_PARAMS', 'serp_options is not supported in Search API')
+
     # query is required
     if 'query' not in options or not isinstance(options['query'], str) or not options['query'].strip():
         raise XcrawlError('INVALID_PARAMS', 'query is required and must be a non-empty string')
@@ -281,31 +285,6 @@ def validate_search_options(options: SearchOptions) -> None:
     if 'limit' in options:
         if not isinstance(options['limit'], int) or options['limit'] < 1 or options['limit'] > 100:
             raise XcrawlError('INVALID_PARAMS', 'limit must be an integer between 1 and 100')
-
-    # Validate serp_options
-    if 'serp_options' in options:
-        serp_opts = options['serp_options']
-        if not isinstance(serp_opts, dict):
-            raise XcrawlError('INVALID_PARAMS', 'serp_options must be a dictionary')
-
-        # Validate integer fields
-        if 'safe' in serp_opts:
-            if not isinstance(serp_opts['safe'], int) or serp_opts['safe'] not in (1, 2):
-                raise XcrawlError('INVALID_PARAMS', 'serp_options.safe must be 1 or 2')
-
-        if 'start' in serp_opts:
-            if not isinstance(serp_opts['start'], int) or serp_opts['start'] < 0:
-                raise XcrawlError('INVALID_PARAMS', 'serp_options.start must be a non-negative integer')
-
-        if 'num' in serp_opts:
-            if not isinstance(serp_opts['num'], int) or serp_opts['num'] < 1 or serp_opts['num'] > 100:
-                raise XcrawlError('INVALID_PARAMS', 'serp_options.num must be an integer between 1 and 100')
-
-        # Validate boolean fields
-        boolean_fields = ['nfpr', 'filter', 'no_cache']
-        for field in boolean_fields:
-            if field in serp_opts and not isinstance(serp_opts[field], bool):
-                raise XcrawlError('INVALID_PARAMS', f'serp_options.{field} must be a boolean')
 
 
 def validate_map_options(options: MapOptions) -> None:

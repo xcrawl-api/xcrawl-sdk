@@ -110,8 +110,10 @@ const result = await client.search({
   language: 'en',
   limit: 10
 });
-console.log(result.data.organic_results);
+console.log(result.data);
 ```
+
+`result.data` is dynamic and may vary by backend response. Stable fields include `credits_used` and `credits_detail`.
 
 ### Map
 

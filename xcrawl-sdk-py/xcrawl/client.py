@@ -227,7 +227,7 @@ class XcrawlClient:
         Example:
             >>> # Basic search
             >>> result = client.search({'query': 'web scraping', 'limit': 10})
-            >>> print(result['data']['organic_results'])
+            >>> print(result['data'])
             >>>
             >>> # Search with location and language
             >>> result = client.search({
@@ -236,20 +236,7 @@ class XcrawlClient:
             ...     'language': 'en',
             ...     'limit': 20
             ... })
-            >>> print(f"Found {len(result['data']['organic_results'])} results")
-            >>>
-            >>> # Advanced search with SERP options
-            >>> result = client.search({
-            ...     'query': 'machine learning',
-            ...     'serp_options': {
-            ...         'gl': 'us',
-            ...         'hl': 'en',
-            ...         'safe': 1,
-            ...         'tbs': 'qdr:w'  # Last week
-            ...     }
-            ... })
-            >>> for item in result['data']['organic_results']:
-            ...     print(item['title'], item['link'])
+            >>> print(result['data'].get('credits_used'))
         """
         return search_method(self._http, options)
 

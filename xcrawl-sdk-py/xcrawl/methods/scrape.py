@@ -6,6 +6,7 @@ from typing import Union
 
 from ..errors import XcrawlError
 from ..http_client import HttpClient
+from ..request_defaults import with_default_proxy_location
 from ..types import ScrapeAsyncResponse, ScrapeOptions, ScrapeResponse
 from ..validation import validate_scrape_options
 
@@ -60,7 +61,9 @@ def scrape(
     # Merge url and options into request body
     request_body = {'url': url}
     if options:
-        request_body.update(options)
+        request_body.update(with_default_proxy_location(options))
+    else:
+        request_body.update(with_default_proxy_location())
 
     # Make request
     response = http.post('/v1/scrape', request_body)

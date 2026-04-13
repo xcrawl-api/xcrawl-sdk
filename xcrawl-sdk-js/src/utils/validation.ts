@@ -1,4 +1,3 @@
-import { z } from 'zod'
 import { XcrawlError } from '../errors'
 import type { ScrapeOptions, SearchOptions, MapOptions, CrawlOptions } from '../types'
 
@@ -214,6 +213,11 @@ export function ensureValidSearchOptions(options: SearchOptions): void {
         throw new XcrawlError('INVALID_PARAMS', 'options must be an object')
     }
 
+    // Search API does not support serp_options
+    if ('serp_options' in options) {
+        throw new XcrawlError('INVALID_PARAMS', 'serp_options is not supported in Search API')
+    }
+
     // query is required
     if (!options.query || typeof options.query !== 'string' || options.query.trim() === '') {
         throw new XcrawlError('INVALID_PARAMS', 'query is required and must be a non-empty string')
@@ -241,45 +245,6 @@ export function ensureValidSearchOptions(options: SearchOptions): void {
         }
     }
 
-    // Validate serp_options
-    if (options.serp_options) {
-        if (typeof options.serp_options !== 'object') {
-            throw new XcrawlError('INVALID_PARAMS', 'serp_options must be an object')
-        }
-
-        const serpOpts = options.serp_options
-
-        // Validate numeric parameters
-        if (
-            serpOpts.safe !== undefined &&
-            (typeof serpOpts.safe !== 'number' || !Number.isInteger(serpOpts.safe) || ![1, 2].includes(serpOpts.safe))
-        ) {
-            throw new XcrawlError('INVALID_PARAMS', 'serp_options.safe must be 1 or 2')
-        }
-
-        if (
-            serpOpts.start !== undefined &&
-            (typeof serpOpts.start !== 'number' || !Number.isInteger(serpOpts.start) || serpOpts.start < 0)
-        ) {
-            throw new XcrawlError('INVALID_PARAMS', 'serp_options.start must be a non-negative integer')
-        }
-
-        if (
-            serpOpts.num !== undefined &&
-            (typeof serpOpts.num !== 'number' || !Number.isInteger(serpOpts.num) || serpOpts.num < 1 || serpOpts.num > 100)
-        ) {
-            throw new XcrawlError('INVALID_PARAMS', 'serp_options.num must be an integer between 1 and 100')
-        }
-
-        // Validate boolean parameters
-        const booleanFields = ['nfpr', 'filter', 'no_cache']
-        for (const field of booleanFields) {
-            const value = serpOpts[field as keyof typeof serpOpts]
-            if (value !== undefined && typeof value !== 'boolean') {
-                throw new XcrawlError('INVALID_PARAMS', `serp_options.${field} must be a boolean`)
-            }
-        }
-    }
 }
 
 // Validate Map options

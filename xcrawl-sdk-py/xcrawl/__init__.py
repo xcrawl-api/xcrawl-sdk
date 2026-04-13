@@ -5,7 +5,7 @@ A powerful web scraping SDK that provides easy-to-use methods for
 extracting content, metadata, and structured data from websites.
 """
 
-__version__ = '1.0.1'
+__version__ = '1.1.1'
 
 # Export main client
 from .client import XcrawlClient
@@ -31,7 +31,6 @@ from .types import (
     WebhookEvent,
     CreditsDetail,
     # Search API types
-    SerpOptions,
     SearchOptions,
     SearchResponse,
     SearchData,
@@ -73,7 +72,6 @@ __all__ = [
     'ScrapeAsyncResponse',
     'JobStatusResponse',
     # Search API types
-    'SerpOptions',
     'SearchOptions',
     'SearchResponse',
     'SearchData',

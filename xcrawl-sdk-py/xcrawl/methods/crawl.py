@@ -4,6 +4,7 @@ Crawl API method implementation.
 
 from typing import TYPE_CHECKING, Optional
 
+from ..request_defaults import with_default_proxy_location
 from ..types import CrawlOptions, CrawlResponse, CrawlStatusResponse
 from ..validation import validate_crawl_options, validate_crawl_id
 from ..errors import XcrawlError, throw_for_bad_response, normalize_requests_error
@@ -30,7 +31,7 @@ def crawl(http: 'HttpClient', url: str, options: Optional[dict] = None) -> Crawl
     if options is not None and not isinstance(options, dict):
         raise XcrawlError('INVALID_PARAMS', 'options must be a dictionary')
 
-    crawl_options: CrawlOptions = {'url': url, **(options or {})}
+    crawl_options: CrawlOptions = {'url': url, **with_default_proxy_location(options)}
     validate_crawl_options(crawl_options)
 
     try:

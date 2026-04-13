@@ -119,8 +119,10 @@ result = client.search({
     'language': 'en',
     'limit': 10
 })
-print(result['data']['organic_results'])
+print(result['data'])
 ```
+
+`result['data']` is dynamic and may vary by backend response. Stable fields include `credits_used` and `credits_detail`.
 
 ### Map
 

@@ -281,56 +281,6 @@ class JobStatusResponse(TypedDict, total=False):
 
 # ==================== Search API Types ====================
 
-class SerpOptions(TypedDict, total=False):
-    """
-    Google SERP advanced search options.
-
-    Attributes:
-        q: Search query (overrides top-level query)
-        location: Region parameter (overrides top-level location)
-        uule: Encoded location (takes precedence over location)
-        google_domain: Google domain to use
-        gl: Country code
-        hl: Language code (overrides top-level language)
-        cr: Multi-country restriction
-        lr: Multi-language restriction
-        safe: Adult content filter (1=Active, 2=Off)
-        nfpr: Disable spelling correction
-        filter: Enable/disable result filtering
-        tbs: Advanced search parameters
-        start: Result offset
-        num: Number of results (overrides top-level limit)
-        ludocid: Google CID
-        lsig: Additional Google Place ID
-        kgmid: Google Knowledge Graph ID
-        si: Cached Search Parameters ID
-        ibp: Element rendering parameter
-        uds: Filter parameter string
-        no_cache: Disable caching
-    """
-    q: str
-    location: str
-    uule: str
-    google_domain: str
-    gl: str
-    hl: str
-    cr: str
-    lr: str
-    safe: int
-    nfpr: bool
-    filter: bool
-    tbs: str
-    start: int
-    num: int
-    ludocid: str
-    lsig: str
-    kgmid: str
-    si: str
-    ibp: str
-    uds: str
-    no_cache: bool
-
-
 class SearchOptions(TypedDict, total=False):
     """
     Search API options.
@@ -340,47 +290,15 @@ class SearchOptions(TypedDict, total=False):
         location: Region (country/city/area name or ISO code)
         language: Search language (ISO 639-1)
         limit: Maximum number of results (1-100)
-        serp_options: Advanced Google SERP parameters
     """
     query: str  # Required, but TypedDict doesn't support required in total=False
     location: str
     language: str
     limit: int
-    serp_options: SerpOptions
 
 
-class SearchData(TypedDict, total=False):
-    """
-    Search results data.
-
-    Attributes:
-        ads: Ads section
-        immersive_products: Shopping/immersive products section
-        knowledge_graph: Knowledge graph block
-        local_map: Local map block
-        organic_results: Main organic results
-        pagination: Pagination information
-        related_questions: Related questions list
-        search_information: Search info block
-        search_metadata: Metadata about the SERP
-        search_parameters: Parameters used for the search
-        refine_this_search: Refine-this-search suggestions
-        credits_used: Credits consumed for this search
-        credits_detail: Credits usage breakdown
-    """
-    ads: List[Dict[str, Any]]
-    immersive_products: List[Dict[str, Any]]
-    knowledge_graph: Dict[str, Any]
-    local_map: Dict[str, Any]
-    organic_results: List[Dict[str, Any]]
-    pagination: Dict[str, Any]
-    related_questions: List[Dict[str, Any]]
-    search_information: Dict[str, Any]
-    search_metadata: Dict[str, Any]
-    search_parameters: Dict[str, Any]
-    refine_this_search: List[Dict[str, Any]]
-    credits_used: int
-    credits_detail: CreditsDetail
+# Search response data is dynamic and backend-defined.
+SearchData = Dict[str, Any]
 
 
 class SearchResponse(TypedDict):
@@ -393,7 +311,7 @@ class SearchResponse(TypedDict):
         version: API version
         status: Search status ('completed')
         query: Search query
-        data: Search results data
+        data: Search results data (dynamic object)
         started_at: Start timestamp (ISO 8601)
         ended_at: End timestamp (ISO 8601)
         total_credits_used: Total credits consumed

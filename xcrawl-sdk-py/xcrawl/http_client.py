@@ -17,13 +17,13 @@ def get_version() -> str:
     Get the SDK version from package metadata.
 
     Returns:
-        Version string (defaults to '1.0.1' if not found)
+        Version string (defaults to '1.1.1' if not found)
     """
     try:
         import importlib.metadata
         return importlib.metadata.version('xcrawl')
     except Exception:
-        return '1.0.1'
+        return '1.1.1'
 
 
 class HttpClient:
